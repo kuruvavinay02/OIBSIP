@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PizzaHub — Online Pizza Delivery</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3595/3595455.png" alt="Pizza Logo" class="logo-icon">
+        <h1>PizzaHub</h1>
+        <!-- 🍕 Animated Blob Background -->
+<div class="blob-container">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+
+      </div>
+
+      <!-- NAV -->
+      <nav class="nav">
+        <ul class="nav-list" id="main-nav">
+          <li><a href="#banner" data-nav="home">Home</a></li>
+          <li><a href="#pizza-panel" data-nav="pizza">Pizza Menu</a></li>
+          <li><a href="#customize" data-nav="customize">Customize Pizza</a></li>
+          <li><a href="#orders-panel" data-nav="orders">My Orders</a></li>
+          <li><a href="#offers" data-nav="offers">Offers</a></li>
+          <li><a href="#about" data-nav="about">About Us</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
+        </ul>
+
+        <!-- hamburger for small screens -->
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+
+      <div id="top-right">
+        <span id="current-user"></span>
+        <button id="logout-btn" class="hidden"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- AUTH SECTION -->
+      <section id="auth-section">
+        <div class="card" id="auth-card">
+          <div id="auth-forms">
+            <!-- LOGIN -->
+            <div id="login-form">
+              <h2>Welcome Back 🍕</h2>
+              <p class="small-muted">Order your favorite pizza in just a few clicks!</p>
+              <input id="login-email" placeholder="Email address" />
+              <input id="login-password" placeholder="Password" type="password" />
+              <button id="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+              <p class="link" id="show-register">Create an account</p>
+              <p class="link" id="show-forgot">Forgot password?</p>
+            </div>
+
+            <!-- REGISTER -->
+            <div id="register-form" class="hidden">
+              <h2>Create Account 🧑‍🍳</h2>
+              <input id="reg-name" placeholder="Full name" />
+              <input id="reg-email" placeholder="Email address" />
+              <input id="reg-password" placeholder="Password" type="password" />
+              <select id="reg-role">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+              <button id="reg-btn"><i class="fas fa-user-plus"></i> Register</button>
+              <p class="link" id="show-login">Already have an account? Login</p>
+            </div>
+
+            <!-- FORGOT PASSWORD -->
+            <div id="forgot-form" class="hidden">
+              <h2>Reset Password 🔑</h2>
+              <input id="forgot-email" placeholder="Enter your registered email" />
+              <button id="forgot-send-btn"><i class="fas fa-paper-plane"></i> Send reset code</button>
+            </div>
+
+            <!-- RESET PASSWORD -->
+            <div id="reset-form" class="hidden">
+              <h2>Set New Password 🔒</h2>
+              <input id="reset-email" readonly />
+              <input id="reset-code" placeholder="Reset code" />
+              <input id="reset-newpassword" placeholder="New password" type="password" />
+              <button id="reset-btn">Update Password</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD SECTION -->
+      <section id="dashboard-section" class="hidden">
+        <div class="grid">
+          <aside class="card" id="left-panel">
+            <h3><i class="fas fa-bars"></i> Menu</h3>
+            <button id="nav-pizza"><i class="fas fa-pizza-slice"></i> Pizza Menu</button>
+            <button id="nav-orders"><i class="fas fa-box"></i> My Orders</button>
+            <button id="nav-admin" class="hidden"><i class="fas fa-user-shield"></i> Admin Dashboard</button>
+
+            <div id="admin-notifs" class="hidden">
+              <h4><i class="fas fa-bell"></i> Notifications</h4>
+              <ul id="notif-list"></ul>
+            </div>
+          </aside>
+
+          <div class="card" id="main-panel">
+            <div id="pizza-panel">
+              <div class="banner" id="banner">
+                <img src="https://cdn.pixabay.com/photo/2017/12/09/08/18/pizza-3007395_1280.jpg" alt="Pizza Banner">
+                <div class="banner-text">
+                  <h2>Delicious Pizzas, Delivered Hot!</h2>
+                  <p>Customize your pizza or pick from our bestsellers.</p>
+                </div>
+              </div>
+
+              <h2>🍕 Popular Pizzas</h2>
+              <div id="pizza-list" class="pizza-list"></div>
+
+              <hr />
+
+              <h3 id="customize">Build Your Own Pizza 👨‍🍳</h3>
+              <div class="builder">
+                <label>Base</label>
+                <select id="builder-base"></select>
+
+                <label>Sauce</label>
+                <select id="builder-sauce"></select>
+
+                <label>Cheese</label>
+                <select id="builder-cheese"></select>
+
+                <label>Veggies</label>
+                <div id="builder-veggies" class="multiselect"></div>
+
+                <label>Meat (optional)</label>
+                <div id="builder-meats" class="multiselect"></div>
+
+                <label>Special Add-Ons</label>
+                <div id="builder-addons" class="multiselect">
+                  <label><input type="checkbox" value="Extra Cheese"> Extra Cheese (₹50)</label>
+                  <label><input type="checkbox" value="Garlic Crust"> Garlic Crust (₹40)</label>
+                  <label><input type="checkbox" value="Stuffed Crust"> Stuffed Crust (₹70)</label>
+                  <label><input type="checkbox" value="Oregano Sprinkle"> Oregano Sprinkle (₹20)</label>
+                  <label><input type="checkbox" value="Chili Flakes"> Chili Flakes (₹15)</label>
+                </div>
+
+                <label>Quantity</label>
+                <input id="builder-qty" type="number" min="1" value="1" />
+
+                <div class="actions">
+                  <button id="preview-btn"><i class="fas fa-eye"></i> Preview Price</button>
+                  <button id="checkout-btn"><i class="fas fa-credit-card"></i> Checkout</button>
+                </div>
+
+                <div id="preview-area" class="preview"></div>
+              </div>
+            </div>
+
+            <div id="orders-panel" class="hidden">
+              <h2><i class="fas fa-receipt"></i> My Orders</h2>
+              <div id="orders-list"></div>
+            </div>
+
+            <!-- OFFERS SECTION -->
+            <section id="offers">
+              <h2>🎉 Exciting Offers</h2>
+              <p>Enjoy discounts on combos and new pizzas weekly! Stay tuned for special deals.</p>
+              <img src="https://cdn.pixabay.com/photo/2022/02/10/08/47/pizza-7005424_1280.jpg" alt="Pizza Offer" class="offer-img">
+            </section>
+
+            <!-- ABOUT SECTION -->
+            <section id="about">
+              <h2>About PizzaHub 🍽️</h2>
+              <p>We’re passionate about bringing the freshest, cheesiest pizzas right to your doorstep! 🍕 Founded in 2025, PizzaHub combines traditional Italian recipes with modern delivery convenience.</p>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="contact">
+              <h2>Contact Us 📞</h2>
+              <p>📍 Location: Mumbai, India</p>
+              <p>📧 Email: support@pizzahub.com</p>
+              <p>📱 Phone: +91 98765 43210</p>
+            </section>
+
+            <div id="admin-panel" class="hidden">
+              <h2><i class="fas fa-user-cog"></i> Admin Dashboard</h2>
+              <h3><i class="fas fa-warehouse"></i> Inventory</h3>
+              <div id="inventory-table"></div>
+
+              <h3><i class="fas fa-clipboard-list"></i> Orders Management</h3>
+              <div id="admin-orders"></div>
+            </div>
+          </div>
+
+          <aside class="card" id="right-panel">
+            <h3><i class="fas fa-history"></i> Activity Log</h3>
+            <div id="activity-log"></div>
+            <h3><i class="fas fa-envelope-open-text"></i> Email Alerts</h3>
+            <div id="email-alerts"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>© 2025 PizzaHub — Demo food delivery app (Simulated Payments)</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // hamburger toggle
+    document.getElementById('hamburger').addEventListener('click', function () {
+      document.getElementById('main-nav').classList.toggle('open');
+    });
+
+    // smooth scroll for nav links
+    document.querySelectorAll('.nav-list a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const target = a.getAttribute('href');
+        if (target && target.startsWith('#')) {
+          const el = document.querySelector(target);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('main-nav').classList.remove('open');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
